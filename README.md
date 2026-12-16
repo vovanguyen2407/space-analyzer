@@ -1,2 +1,13 @@
-# space-analyzer
-AI-powered room analysis and furniture layout recommendations
+# Space Analyzer
+
+Статический сайт Space Analyzer. Работает на GitHub Pages или Vercel без сборки.
+
+## Публикация через GitHub + Vercel
+1. Создайте новый публичный или приватный репозиторий на https://github.com/new
+2. Загрузите в него `index.html` и `README.md` (кнопка Add file → Upload files).
+3. Откройте https://vercel.com и войдите через GitHub.
+4. Нажмите Add New → Project, выберите репозиторий и нажмите Deploy.
+5. После публикации Vercel выдаст публичный адрес вида `имя-проекта.vercel.app`.
+
+## Важно
+Сейчас это демонстрационный интерфейс: выбор изображения и предпросмотр работают в браузере, но числовая оценка и рекомендации являются заглушками. Для настоящего анализа фото нужна интеграция с AI-моделью через серверный API. Не размещайте секретные API-ключи в `index.html`.

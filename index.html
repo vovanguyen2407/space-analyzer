@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Space Analyzer — AI-анализ помещений</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#29354b;--muted:#9aa8bd;--accent:#a7f3d0;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1d3550 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(960px,calc(100% - 32px));margin:0 auto;padding:32px 0 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:58px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:#10221e;display:grid;place-items:center;font-size:25px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.18em}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.05em;margin:12px 0 18px;max-width:720px}
+.lead{color:var(--muted);max-width:650px;font-size:17px}
+.panel{background:rgba(19,28,48,.92);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:28px;box-shadow:0 20px 70px #0003}
+.panel h2{font-size:19px;margin:0 0 15px}
+.drop{min-height:220px;border:2px dashed #40516d;border-radius:15px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer;overflow:hidden;background:#0d1526}
+.drop:hover{border-color:var(--accent)}.drop img{max-width:100%;max-height:340px;object-fit:contain;border-radius:10px}
+.upload-icon{font-size:38px;color:var(--accent)}.sub{color:var(--muted);font-size:13px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}
+label.field{display:block;color:#dce4ef;font-size:13px}
+input,select{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d1526;color:var(--white);font:inherit}
+button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{width:100%;margin-top:18px;background:var(--accent);color:#10221e}.primary:disabled{opacity:.4;cursor:not-allowed}
+.results{display:none}.score{font-size:52px;font-weight:800;letter-spacing:-.06em}.bar{height:8px;background:#26344a;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:78%;height:100%;background:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.tip{background:#0d1526;border:1px solid var(--line);border-radius:13px;padding:15px}.tip b{display:block;margin-bottom:5px}.tip p{font-size:13px;color:var(--muted);margin:0}
+.notice{color:var(--muted);font-size:12px;text-align:center;margin-top:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px}
+@media(max-width:620px){header{margin-bottom:40px}.controls,.cards{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">⌂</div><div>SPACE ANALYZER<div class="sub">AI SPACE INTELLIGENCE</div></div></div><div class="pill">ROOM ANALYSIS</div></header>
+<section><div class="kicker">ПЕРЕОСМЫСЛИТЕ СВОЁ ПРОСТРАНСТВО</div><h1>Make room for something better.</h1><p class="lead">Загрузите фотографию комнаты, чтобы оценить использование пространства и получить идеи для более удобной расстановки мебели.</p></section>
+<section class="panel">
+<h2>01 / Загрузить помещение</h2>
+<input id="file" type="file" accept="image/*" hidden>
+<label class="drop" for="file" id="drop"><div id="empty"><div class="upload-icon">＋</div><b>Перетащите фото сюда</b><div class="sub">или нажмите, чтобы выбрать · JPG, PNG, WEBP · до 15 МБ</div></div><img id="preview" alt="Предпросмотр комнаты" hidden></label>
+<div class="controls">
+<label class="field">Тип помещения<select id="type"><option>Гостиная</option><option>Спальня</option><option>Кухня</option><option>Рабочий кабинет</option><option>Детская</option><option>Студия</option><option>Другое</option></select></label>
+<label class="field">Площадь (м²)<input id="area" type="number" min="1" max="1000" placeholder="Например, 24"></label>
+</div>
+<button class="primary" id="analyze" disabled>✦ Анализировать пространство</button>
+<div class="notice">Демонстрационная версия: результаты ниже — пример интерфейса, не вывод нейросети.</div>
+</section>
+<section class="panel results" id="results">
+<div class="kicker">02 / ОТЧЁТ О ПОМЕЩЕНИИ</div><h2>Предварительная оценка</h2>
+<div class="score">78<span style="font-size:18px;color:var(--muted)"> / 100</span></div>
+<div class="bar"><span></span></div><p class="sub">Демонстрационный индекс эффективности. Для настоящего анализа необходимо подключить модель компьютерного зрения.</p>
+<div class="cards">
+<div class="tip"><b>① Освободить проходы</b><p>Сохраните свободные маршруты движения между основными зонами комнаты.</p></div>
+<div class="tip"><b>② Использовать стены</b><p>Рассмотрите настенные полки и вертикальные системы хранения.</p></div>
+<div class="tip"><b>③ Сгруппировать мебель</b><p>Попробуйте организовать мебель по функциональным зонам.</p></div>
+</div>
+</section>
+<footer>SPACE ANALYZER · RETHINK YOUR SPACE</footer>
+</main>
+<script>
+const file=document.querySelector('#file'),preview=document.querySelector('#preview'),empty=document.querySelector('#empty'),analyze=document.querySelector('#analyze'),results=document.querySelector('#results');
+let imageUrl=null;
+function setFile(f){
+ if(!f)return;
+ if(!f.type.startsWith('image/')){alert('Пожалуйста, выберите файл изображения.');return}
+ if(f.size>15*1024*1024){alert('Размер файла должен быть меньше 15 МБ.');return}
+ if(imageUrl)URL.revokeObjectURL(imageUrl);
+ imageUrl=URL.createObjectURL(f);preview.src=imageUrl;preview.hidden=false;empty.hidden=true;analyze.disabled=false;results.style.display='none';
+}
+file.addEventListener('change',()=>setFile(file.files[0]));
+const drop=document.querySelector('#drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='#a7f3d0'});
+drop.addEventListener('dragleave',()=>drop.style.borderColor='#40516d');
+drop.addEventListener('drop',e=>{e.preventDefault();drop.style.borderColor='#40516d';setFile(e.dataTransfer.files[0])});
+analyze.addEventListener('click',()=>{if(!imageUrl)return;analyze.disabled=true;analyze.textContent='Подготавливаем отчёт…';setTimeout(()=>{results.style.display='block';results.scrollIntoView({behavior:'smooth'});analyze.disabled=false;analyze.textContent='✦ Анализировать пространство'},650)});
+</script>
+</body></html>
